@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.10487445.svg)](https://doi.org/10.5281/zenodo.10487445)
 
-The DOI above always points to the latest release. To cite a specific version use its version DOI (v0.1.0: [10.5281/zenodo.10487446](https://doi.org/10.5281/zenodo.10487446)); see `CITATION.cff` or the Zenodo record for later versions.
+The DOI above always points to the latest release. To cite a specific version use its version DOI (v0.2.0: [10.5281/zenodo.25150849](https://doi.org/10.5281/zenodo.25150849); v0.1.0: [10.5281/zenodo.10487446](https://doi.org/10.5281/zenodo.10487446)).
 
 EVEREST is a snakemake pipeline for virus discovery, its main purpose is to characterise phage genomes isolates but can be also used for all the virome.
 
