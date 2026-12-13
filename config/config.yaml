@@ -11,6 +11,15 @@ output_DIR: "/mnt/scratch/PROJECT/AERIAL/"
 ##-- Sequencing
 sequencing: "PE_meta" #PE_RNA, SE_RNA,  PE_meta, SE_meta, Long
 
+##-- Options (defaults keep the original EVEREST_meta behaviour)
+# Reads mapped back to viral contigs for RPKM/coverage (BBMAP_mapping_contigs):
+#   "raw"        = original input reads (EVEREST_meta)
+#   "dedup_norm" = host-removed, deduplicated, normalised reads (what everest_nf maps)
+bbmap_coverage_reads: "raw"
+# VirSorter2 before CheckV. everest_nf currently has VIRSORTER_DETECT commented out,
+# so CheckV runs directly on the length-filtered contigs. Set to False to match it.
+run_virsorter: True
+
 ##-- Databases
 adaptor: "/mnt/scratch/everest/DB_everest/adaptors/adaptors.fa"
 genome: "/mnt/scratch/everest/DB_everest/genome/male.hg19.fasta"
@@ -21,6 +30,7 @@ VIRSORTER_DB: "/mnt/scratch/everest/DB_everest/DB_virsorter/db/"
 CHECKV_DB: "/mnt/scratch/everest/DB_everest/DB_checkv/checkv-db-v1.1/"
 DIAMOND_DB_aa: "/mnt/scratch/everest/DB_everest/DB_aa_diamond/viral_aa_diamond.dmnd"
 BALTIMORE: "/mnt/scratch/everest/DB_everest/DB_Baltimore/Baltimore_group_ICTV_2021_Generated_16052022_v2.txt"
+#BALTIMORE: "/mnt/scratch/everest/DB_everest/DB_Baltimore/Baltimore_group_ICT_2024_20250225_v3.txt"  # new table used by everest_nf test configs; use the same file in both pipelines when comparing
 TAX_aa: "/mnt/scratch/everest/DB_everest/TAX_aa/"
 TAX_nt: "/mnt/scratch/everest/DB_everest/taxonomy/"
 Prokka: "/mnt/scratch/everest/DB_everest/DB_prokka/all_phrogs.hmm"
