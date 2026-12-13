@@ -1,6 +1,9 @@
 **EVEREST-meta (pipEline for Viral assEmbly and chaRactEriSaTion for METAgenomics)**
 
 **This version, meta, is adapted for paired-end and single-end reads.**
+[![CI](https://github.com/agudeloromero/EVEREST_meta/actions/workflows/ci.yml/badge.svg)](https://github.com/agudeloromero/EVEREST_meta/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/agudeloromero/EVEREST_meta)](https://github.com/agudeloromero/EVEREST_meta/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.10487445.svg)](https://doi.org/10.5281/zenodo.10487445)
 
 The DOI above always points to the latest release. To cite a specific version use its version DOI (v0.1.0: [10.5281/zenodo.10487446](https://doi.org/10.5281/zenodo.10487446)); see `CITATION.cff` or the Zenodo record for later versions.
@@ -52,3 +55,15 @@ Options in `config/config.yaml` (defaults keep the v0.1.0 behaviour):
 
 5. Summary files can be explored with everest shiny app:
 [https://agudeloromero.shinyapps.io/everest/](https://agudeloromero.shinyapps.io/everest/)
+
+**Testing**
+
+`tests/run_tests.sh` runs the summary steps on small mock data and checks the result against `tests/expected`, then does a dry run of the whole workflow for every sequencing mode. It needs Snakemake, Python with pandas and R:
+```
+(everest)$ bash tests/run_tests.sh
+```
+The same tests run automatically on GitHub for every push and pull request.
+
+**Versions and changes**
+
+See [CHANGELOG.md](CHANGELOG.md). Releases are created by pushing a version tag (for example `v0.2.0`); each release is archived on Zenodo with its own DOI.

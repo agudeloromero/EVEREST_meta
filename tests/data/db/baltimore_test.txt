@@ -1,0 +1,3 @@
+Family	Baltimore_group	Genome_composition	ICTV_Year
+Siphoviridae	I	dsDNA	2021
+Picornaviridae	IV	ssRNA(+)	2021
