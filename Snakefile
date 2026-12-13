@@ -48,6 +48,7 @@ elif config["sequencing"] == 'SE_RNA':
 #		include: "SMK/04_DeNovo_Long.smk" 
 include: "SMK/06_Taxonomy_nt.smk"
 include: "SMK/07_Taxonomy_aa.smk"
+include: "SMK/08_Summary_stats.smk"
 #include: "SMK/08_Summary_Taxonomy.smk"
 
 #if config["annotation"] == 'RASTt':
@@ -77,8 +78,11 @@ rule all:
 		#BACPHLIP life style
 		expand(os.path.join(config["output_DIR"], "EVEREST/CHECKV/{sample}/viruses_rename.fasta.bacphlip"), sample=SAMPLES),
 		#Classification
-		os.path.join(config["output_DIR"], "EVEREST/Summary/Summary_nt_mmseqs2.txt"),
-		os.path.join(config["output_DIR"], "EVEREST/Summary/Summary_aa_mmseqs2.txt"),
+		os.path.join(config["output_DIR"], "EVEREST/Summary/EVEREST_cohort_nt.txt"),
+		os.path.join(config["output_DIR"], "EVEREST/Summary/EVEREST_cohort_aa.txt"),
+		#Summaries with contig stats and manual tax rank (same as everest_nf)
+		os.path.join(config["output_DIR"], "EVEREST/Summary_stats/EVEREST_nt_summary.txt"),
+		os.path.join(config["output_DIR"], "EVEREST/Summary_stats/EVEREST_aa_summary.txt"),
 		#Summaries
 #		os.path.join(config["output_DIR"], "EVEREST/Summary/Summary_mmseqs2.txt"),
 

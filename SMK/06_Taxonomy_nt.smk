@@ -12,7 +12,7 @@ DIR = os.getcwd()
 
 #rule all:
 #	input:
-#		expand(os.path.join(config["output_DIR"], "EVEREST/Summary/{sample}_nt_summary_mmseqs2.txt"), sample=SAMPLES),
+#		expand(os.path.join(config["output_DIR"], "EVEREST/Summary/{sample}_summary_nt.txt"), sample=SAMPLES),
 
 
 rule MMSEQ_eTaxonomy_nt:
@@ -93,7 +93,7 @@ checkpoint R_nt_summary_single:
 	input:
 		os.path.join(config["output_DIR"], "EVEREST/MMSEQ_eTaxonomy/{sample}_tax_viral_nt_lca_reformated_header.tsv"), os.path.join(config["output_DIR"], "EVEREST/MMSEQ_eTaxonomy/{sample}_tax_viral_nt_tophit_aln.txt"), config["BALTIMORE"]
 	output:
-		os.path.join(config["output_DIR"], "EVEREST/Summary/{sample}_nt_summary_mmseqs2.txt"),
+		os.path.join(config["output_DIR"], "EVEREST/Summary/{sample}_summary_nt.txt"),
 	log:
 		temp(os.path.join(config["output_DIR"], "EVEREST/logs/R06_S06_R_nt_summary_{sample}.log")),
 	benchmark:
@@ -107,9 +107,9 @@ checkpoint R_nt_summary_single:
 
 rule R_nt_summary_all:
 	input:
-		expand(os.path.join(config["output_DIR"], "EVEREST/Summary/{sample}_nt_summary_mmseqs2.txt"), sample = SAMPLES),
+		expand(os.path.join(config["output_DIR"], "EVEREST/Summary/{sample}_summary_nt.txt"), sample = SAMPLES),
 	output:
-		txt = os.path.join(config["output_DIR"], "EVEREST/Summary/Summary_nt_mmseqs2.txt"),
+		txt = os.path.join(config["output_DIR"], "EVEREST/Summary/EVEREST_cohort_nt.txt"),
 	params:
 		dir = os.path.join(config["output_DIR"], "EVEREST/Summary"), 
 		pattern = "_nt_"

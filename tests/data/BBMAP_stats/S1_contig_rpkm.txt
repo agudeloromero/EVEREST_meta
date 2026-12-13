@@ -1,0 +1,8 @@
+#File	x
+#Reads	1000
+#Mapped	500
+#RefSequences	3
+#Name	Length	Bases	Coverage	Reads	RPKM	Frags	FPKM
+S1_NODE_1	1000	100	1.5	10	2.5	10	2.5
+S1_NODE_2	2000	200	3.0	20	5.0	20	5.0
+S1_NODE_3	3000	300	4.5	30	7.5	30	7.5

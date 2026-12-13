@@ -12,8 +12,8 @@ DIR = os.getcwd()
 
 #rule all:
 #	input:
-#		expand(os.path.join(config["output_DIR"], "EVEREST/Summary/Summary_aa_mmseqs2.txt")),
-#		expand(os.path.join(config["output_DIR"], "EVEREST/Summary/{sample}_aa_summary_mmseqs2.txt"), sample=SAMPLES),
+#		expand(os.path.join(config["output_DIR"], "EVEREST/Summary/EVEREST_cohort_aa.txt")),
+#		expand(os.path.join(config["output_DIR"], "EVEREST/Summary/{sample}_summary_aa.txt"), sample=SAMPLES),
 
 rule MMSEQ_eTaxonomy_aa:
 	input:
@@ -93,7 +93,7 @@ checkpoint R_aa_summary_single:
 	input:
 		os.path.join(config["output_DIR"], "EVEREST/MMSEQ_eTaxonomy/{sample}_tax_viral_aa_lca_reformated_header.tsv"), os.path.join(config["output_DIR"], "EVEREST/MMSEQ_eTaxonomy/{sample}_tax_viral_aa_tophit_aln.txt"), config["BALTIMORE"]
 	output:
-		os.path.join(config["output_DIR"], "EVEREST/Summary/{sample}_aa_summary_mmseqs2.txt"),
+		os.path.join(config["output_DIR"], "EVEREST/Summary/{sample}_summary_aa.txt"),
 	log:
 		temp(os.path.join(config["output_DIR"], "EVEREST/logs/R07_S05_R_aa_summary_{sample}.log")),
 	benchmark:
@@ -107,9 +107,9 @@ checkpoint R_aa_summary_single:
 
 rule R_aa_summary_all:
 	input:
-		expand(os.path.join(config["output_DIR"], "EVEREST/Summary/{sample}_aa_summary_mmseqs2.txt"), sample = SAMPLES),
+		expand(os.path.join(config["output_DIR"], "EVEREST/Summary/{sample}_summary_aa.txt"), sample = SAMPLES),
 	output:
-		txt = os.path.join(config["output_DIR"], "EVEREST/Summary/Summary_aa_mmseqs2.txt"),
+		txt = os.path.join(config["output_DIR"], "EVEREST/Summary/EVEREST_cohort_aa.txt"),
 	params:
 		dir = os.path.join(config["output_DIR"], "EVEREST/Summary"),
 		pattern = "_aa_",

@@ -2,16 +2,20 @@
 ##!/usr/bin/Rscript
 ##! /path/to/Rscript
 
-#args = commandArgs(trailingOnly=TRUE)
-#lca_file  = args[1]
-#aln_file  = args[2]
-#name_DB   = args[3]
-#save_file = args[4]
-
-lca_file  = snakemake@input[[1]]
-aln_file  = snakemake@input[[2]]
-name_DB   = snakemake@input[[3]]
-save_file = snakemake@output[[1]]
+# Works both as a Snakemake `script:` (EVEREST_meta) and from the command line (everest_nf):
+#   Summary_script.R <lca_header.tsv> <tophit_aln.txt> <baltimore_db> <out.txt>
+if (exists("snakemake")) {
+  lca_file  = snakemake@input[[1]]
+  aln_file  = snakemake@input[[2]]
+  name_DB   = snakemake@input[[3]]
+  save_file = snakemake@output[[1]]
+} else {
+  args = commandArgs(trailingOnly=TRUE)
+  lca_file  = args[1]
+  aln_file  = args[2]
+  name_DB   = args[3]
+  save_file = args[4]
+}
 
 #-- lca
 print("reading file - lca")
@@ -61,9 +65,10 @@ tax_v3 = tax_v2[!grepl("^0", tax_v2$lca_taxid),]
 #-- Identification
 print("Sample identification")
 basename = basename(lca_file)
-base = gsub("_tax_viral_(.*)_lca_reformated_header.tsv","",as.character(basename))
+# EVEREST_meta: <id>_tax_viral_nt_lca_reformated_header.tsv | everest_nf: <id>_nt_lca_reformatted_header.tsv
+base = sub("(_tax_viral)?_(nt|aa)_lca_reformat+ed_header\\.tsv$","",as.character(basename))
 sample = rep(base, nrow(tax_v3))
-mmseq.db = grepl("*_nt_*", basename)
+mmseq.db = grepl("_nt_lca_", basename, fixed=TRUE)  # both naming schemes contain "_nt_lca_"
 
 if (mmseq.db == TRUE) {
 		  database = rep("nucleotide", nrow(tax_v3))

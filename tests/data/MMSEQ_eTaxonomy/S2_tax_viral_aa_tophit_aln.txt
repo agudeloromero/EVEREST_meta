@@ -1,0 +1,4 @@
+aln_query	aln_target	aln_evalue	aln_pident	aln_fident	aln_nident	aln_mismatch	aln_qcov	aln_tcov	aln_qstart	aln_qend	aln_qlen	aln_tstart	aln_tend	aln_tlen	aln_alnlen	aln_bits	aln_qheader	aln_theader	aln_taxid	aln_taxname	aln_taxlineage
+S2_NODE_1	ACC1500	1e-50	95.0	0.95	950	5	1.0	0.9	1	1000	1000	1	1000	1100	1000	500	q	t	10699	tx	lin
+S2_NODE_1	ACC1300	1e-50	95.0	0.95	950	5	1.0	0.9	1	1000	1000	1	1000	1100	1000	300	q	t	10699	tx	lin
+S2_NODE_2	ACC2800	1e-50	95.0	0.95	950	5	1.0	0.9	1	1000	1000	1	1000	1100	1000	800	q	t	10699	tx	lin
