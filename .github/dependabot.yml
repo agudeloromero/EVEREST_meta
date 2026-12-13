@@ -1,0 +1,11 @@
+# Monthly pull requests to keep the GitHub Actions up to date.
+# Each one runs the CI, so an update is only merged if the tests still pass.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

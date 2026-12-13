@@ -1,0 +1,4 @@
+#ID	Avg_fold	Length	Ref_GC	Covered_percent
+S1_NODE_1	1.5	1000	0.41	90
+S1_NODE_2	3.0	2000	0.42	90
+S1_NODE_3	4.5	3000	0.43	90

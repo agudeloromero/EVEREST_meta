@@ -111,6 +111,9 @@ checkpoint VIRSORTER_detect:
 		(" virsorter {params.type} -i {input.fasta} -w {output.dir} --db-dir {input.db} {params.groups} {params.others} {params.threads} 2> {log} ")
 
 def get_VIRSORTER_files(wildcards):
+	# run_virsorter: False -> CheckV on the length-filtered contigs (as everest_nf does now)
+	if not config.get("run_virsorter", True):
+		return os.path.join(config["output_DIR"], "EVEREST/MMSEQ_eLinclust/{}_rep_seq_FilterLen.fasta".format(wildcards.sample))
 	checkpoint_output = checkpoints.VIRSORTER_detect.get(**wildcards).output[0]
 	return expand(os.path.join(checkpoint_output,"final-viral-combined.fa"))
 
@@ -155,11 +158,16 @@ rule RENAME_viral_seq:
 	shell:
 		(" sed 's/||.*//' {input} > {output.fasta} 2> {log} ")
 
+def get_coverage_reads(wildcards):
+	# bbmap_coverage_reads: "raw" (EVEREST_meta default) | "dedup_norm" (what everest_nf maps)
+	if config.get("bbmap_coverage_reads", "raw") == "dedup_norm":
+		return [os.path.join(config["output_DIR"], "EVEREST/FASTQ/{}_unmapped_cat_dedup_norm_R{}.fastq.gz".format(wildcards.sample, r)) for r in (1, 2)]
+	return [os.path.join(config["input_DIR"], "{}_R{}.fastq.gz".format(wildcards.sample, r)) for r in (1, 2)]
+
 rule BBMAP_mapping_contigs:
 	input:
 		contigs  = os.path.join(config["output_DIR"], "EVEREST/CHECKV/{sample}/viruses_rename.fasta"),
-		R1 = os.path.join(config["input_DIR"], "{sample}_R1.fastq.gz"),
-		R2 = os.path.join(config["input_DIR"], "{sample}_R2.fastq.gz"),
+		reads = get_coverage_reads,
 	output:
 		sam = os.path.join(config["output_DIR"], "EVEREST/BBMAP_stats/{sample}_contig.sam"),
 		rpkm = os.path.join(config["output_DIR"], "EVEREST/BBMAP_stats/{sample}_contig_rpkm.txt"),
@@ -177,7 +185,7 @@ rule BBMAP_mapping_contigs:
 	message:
 		"Mapping contigs",
 	shell:
-		(" bbmap.sh {params.mem} ref={input.contigs} in={input.R1} in2={input.R2} out={output.sam} rpkm={output.rpkm} scafstats={output.scafstats} covstats={output.covstats} {params.extras}  2> {log} ")
+		(" bbmap.sh {params.mem} ref={input.contigs} in={input.reads[0]} in2={input.reads[1]} out={output.sam} rpkm={output.rpkm} scafstats={output.scafstats} covstats={output.covstats} {params.extras}  2> {log} ")
 
 #rule ABRICATE_db:
 #	input:

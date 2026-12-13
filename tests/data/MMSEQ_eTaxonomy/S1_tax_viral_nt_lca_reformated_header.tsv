@@ -1,0 +1,4 @@
+lca_query	lca_taxid	lca_taxonomic_rank	lca_taxonomic_name	lca_taxlineage	lca_kingdom	lca_phylum	lca_class	lca_order	lca_family	lca_genus	lca_species
+S1_NODE_1	10699	family	Siphoviridae	x	Viruses	Uroviricota	Caudoviricetes	Caudovirales	Siphoviridae	unclassified Siphoviridae genus	unclassified Siphoviridae species
+S1_NODE_2	12345	no rank	something	x	Viruses	Pisuviricota	Pisoniviricetes	Picornavirales	Picornaviridae	Enterovirus	unclassified Enterovirus species
+S1_NODE_3	0	no rank	unclassified	x							
